@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create your free account · Ilm</title>
+  <meta name="description" content="Join Ilm for free. No card, no trial — just structured courses, lessons and quizzes.">
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        </span>
+        Ilm
+      </a>
+
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-menu" aria-label="Open menu">
+        <svg class="icon-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        <svg class="icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>
+      </button>
+
+      <div class="nav-menu" id="site-menu">
+        <nav class="nav-links" aria-label="Main">
+          <a href="index.html">Home</a>
+          <a href="courses.html">Courses</a>
+          <a href="dashboard.html">My learning</a>
+        </nav>
+        <div class="nav-actions" data-auth></div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="auth">
+      <aside class="auth-aside">
+        <a class="brand" href="index.html">
+          <span class="brand-mark" style="background:rgba(255,255,255,.14)" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+          </span>
+          Ilm
+        </a>
+
+        <div>
+          <h2>One free account. Every course.</h2>
+          <p>Your lessons, quiz scores and progress are saved on this device, so you can leave and come back without losing your place.</p>
+          <div class="aside-foot" style="margin-top:28px">
+            <p style="color:#EAF5F3"><strong>No card. No trial. No catch.</strong></p>
+            <p>Ilm is a capstone project built around SDG 4: quality education for everyone.</p>
+          </div>
+        </div>
+
+        <p class="aside-foot">© <span data-year>2026</span> Ilm · A student capstone project</p>
+      </aside>
+
+      <div class="auth-main">
+        <div class="auth-card">
+          <h1>Create your account</h1>
+          <p class="switch">Already learning with us? <a href="signin.html">Sign in</a></p>
+
+          <div class="form-status" id="signup-status" role="alert" aria-live="polite"></div>
+
+          <form id="signup-form" novalidate>
+            <div class="field">
+              <label for="signup-name">Full name</label>
+              <div class="input-wrap">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+                <input id="signup-name" name="name" type="text" autocomplete="name" placeholder="Nour Salem">
+              </div>
+              <p class="field-error" id="signup-name-error">Please enter your full name.</p>
+            </div>
+
+            <div class="field">
+              <label for="signup-email">Email address</label>
+              <div class="input-wrap">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+                <input id="signup-email" name="email" type="email" autocomplete="email" placeholder="name@example.com">
+              </div>
+              <p class="field-error" id="signup-email-error">Enter a valid email like name@example.com.</p>
+            </div>
+
+            <div class="field">
+              <label for="signup-goal">Weekly study goal (hours)</label>
+              <div class="input-wrap">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                <input id="signup-goal" name="goal" type="number" inputmode="numeric" min="1" max="40" step="1" placeholder="5">
+              </div>
+              <p class="field-hint">A whole number from 1 to 40. You can change it later.</p>
+              <p class="field-error" id="signup-goal-error">Enter a whole number from 1 to 40.</p>
+            </div>
+
+            <div class="field">
+              <label for="signup-password">Password</label>
+              <div class="input-wrap">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                <input id="signup-password" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters">
+                <button class="toggle-pass" type="button" data-toggle-pass data-target="signup-password" aria-pressed="false" aria-label="Show password">Show</button>
+              </div>
+              <p class="field-hint">At least 8 characters, with one letter and one number.</p>
+              <p class="field-error" id="signup-password-error">Use at least 8 characters.</p>
+            </div>
+
+            <div class="field">
+              <label for="signup-confirm">Confirm password</label>
+              <div class="input-wrap">
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>
+                <input id="signup-confirm" name="confirm" type="password" autocomplete="new-password" placeholder="Repeat your password">
+                <button class="toggle-pass" type="button" data-toggle-pass data-target="signup-confirm" aria-pressed="false" aria-label="Show password">Show</button>
+              </div>
+              <p class="field-error" id="signup-confirm-error">The two passwords do not match.</p>
+            </div>
+
+            <div class="check-row">
+              <input id="signup-terms" name="terms" type="checkbox">
+              <label for="signup-terms">I understand this demo saves my progress in this browser only. No real account is created.</label>
+            </div>
+
+            <button class="btn btn-primary btn-lg btn-block" type="submit">Create free account</button>
+          </form>
+
+          <div class="form-divider">or try a demo sign-in</div>
+
+          <div class="social-row">
+            <button type="button" data-demo-social>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.5 9h17M3.5 15h17M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg>
+              Google
+            </button>
+            <button type="button" data-demo-social>
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.3-4.6-1.1-4.6-5 0-1.1.4-2 1-2.7-.1-.3-.4-1.3.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.3.2 2.3.1 2.6.6.7 1 1.6 1 2.7 0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>
+              GitHub
+            </button>
+          </div>
+
+          <p class="auth-note">By creating an account you agree to keep this a kind, honest place to learn.</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
