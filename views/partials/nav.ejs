@@ -1,0 +1,26 @@
+﻿<nav class="navbar">
+  <div class="container nav-inner">
+    <a class="brand" href="/" aria-label="A+ home">
+      <span class="brand-mark">A+</span>
+      <span class="brand-name">Study Workspace</span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">Menu</button>
+    <div class="nav-links" id="navLinks" aria-label="Main navigation">
+      <a class="nav-link" href="/">Home</a>
+      <a class="nav-link" href="/dashboard">Library</a>
+      <a class="nav-link" href="/quiz">Quiz</a>
+      <% if (currentUser && currentUser.role === 'admin') { %>
+        <a class="nav-link" href="/admin">Admin</a>
+      <% } %>
+      <% if (currentUser) { %>
+        <span class="nav-user">Hi, <%= currentUser.name %> (<%= currentUser.role %>)</span>
+        <form action="/logout" method="POST" class="inline-form">
+          <button type="submit" class="btn btn-ghost btn-small btn-logout">Log out</button>
+        </form>
+      <% } else { %>
+        <a class="nav-link" href="/signin">Sign in</a>
+        <a class="btn btn-primary btn-small" href="/signup">Sign up</a>
+      <% } %>
+    </div>
+  </div>
+</nav>

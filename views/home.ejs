@@ -1,0 +1,137 @@
+﻿<%- include('partials/head') %>
+<%- include('partials/nav') %>
+<main>
+  <section class="hero container">
+    <div class="hero-copy">
+      <span class="eyebrow">Free study workspace</span>
+      <h1>Study your lectures with <span class="n-mark">less stress.</span></h1>
+      <p class="lead">A+ helps you turn lecture notes into a clear summary, flashcards, and a quick quiz. Everything is simple, free, and saved on your own device.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-hero" id="main-cta" href="/signup">Create free account</a>
+        <a class="btn btn-ghost btn-hero" href="/signin">Sign in</a>
+      </div>
+      <p class="hero-note">Made for students. No payments, no ads.</p>
+    </div>
+
+    <div class="hero-panel-wrap">
+      <div class="free-badge" aria-hidden="true">
+        <svg viewBox="0 0 100 100" focusable="false">
+          <polygon points="50,2 61,20 82,12 80,34 98,43 82,58 90,80 68,78 58,98 46,80 24,92 26,70 6,60 22,46 10,26 32,28" fill="#FF6FB5" stroke="#111" stroke-width="3" stroke-linejoin="round"></polygon>
+        </svg>
+        <span>FREE!</span>
+      </div>
+      <div class="hero-panel">
+        <h2>How A+ works</h2>
+        <ol class="how-list">
+          <li><span class="step-chip">1</span><span><strong>Create a subject</strong> for your course.</span><span class="step-check" aria-hidden="true">&#10003;</span></li>
+          <li><span class="step-chip step-chip-pink">2</span><span><strong>Add a lecture</strong> from a file or your notes.</span><span class="step-check" aria-hidden="true">&#10003;</span></li>
+          <li><span class="step-chip step-chip-blue">3</span><span><strong>Review</strong> the summary and flashcards.</span><span class="step-check" aria-hidden="true">&#10003;</span></li>
+          <li><span class="step-chip step-chip-green">4</span><span><strong>Test yourself</strong> with a short quiz.</span><span class="step-check" aria-hidden="true">&#10003;</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container" aria-labelledby="why-heading">
+    <span class="eyebrow eyebrow-plain">Why students use A+</span>
+    <h2 id="why-heading">Three tricks. Zero stress.</h2>
+    <div class="grid-3 home-features">
+      <article class="card feature-card">
+        <div class="feature-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <path d="M4 20l4.5-1 10-10-3.5-3.5-10 10L4 20z"></path>
+            <path d="M12.5 5.5L16.5 9.5"></path>
+          </svg>
+        </div>
+        <h3>Clear summaries</h3>
+        <p>Add your lecture and get the key points in seconds.</p>
+      </article>
+      <article class="card feature-card">
+        <div class="feature-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <rect x="3" y="6" width="13" height="15" rx="2"></rect>
+            <path d="M8 3h11a2 2 0 0 1 2 2v12"></path>
+            <path d="M7 11h5"></path>
+            <path d="M7 15h5"></path>
+          </svg>
+        </div>
+        <h3>Flashcards</h3>
+        <p>Flip through cards built from your own lecture.</p>
+      </article>
+      <article class="card feature-card">
+        <div class="feature-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" focusable="false">
+            <path d="M12 3l2.7 5.5 6.1.9-4.4 4.3 1 6-5.4-2.9-5.4 2.9 1-6L3.2 9.4l6.1-.9L12 3z"></path>
+          </svg>
+        </div>
+        <h3>Quick quiz</h3>
+        <p>Test yourself and see what still needs review.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section container" aria-labelledby="demo-heading">
+    <div class="section-header">
+      <span class="eyebrow eyebrow-plain">Try a quick demo</span>
+      <h2 id="demo-heading">See how it feels</h2>
+      <p class="muted">These small examples show the simple interactions used in A+.</p>
+    </div>
+    <div class="grid-3">
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Filter a list</h3>
+          <p class="small muted mb-0">Type to find a subject.</p>
+        </div>
+        <div class="form-group mb-0">
+          <label for="subjectFilter">Search subjects</label>
+          <input type="text" id="subjectFilter" placeholder="Type a name...">
+        </div>
+        <ul class="filter-list" id="demoList">
+          <li class="filter-item">Operating Systems</li>
+          <li class="filter-item">Cyber &amp; Information Security</li>
+          <li class="filter-item">Advanced Computer Networks</li>
+          <li class="filter-item">Introduction to Web Technologies</li>
+          <li class="filter-item">Project Management</li>
+        </ul>
+        <p id="filterEmpty" class="small muted mt-1" style="display:none;">No subjects match that filter.</p>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Study counter</h3>
+          <p class="small muted mb-0">Keep track of today's sessions.</p>
+        </div>
+        <div class="demo-block">
+          <p class="small muted mb-0">Sessions completed</p>
+          <p id="counterValue">0</p>
+          <div class="row-actions">
+            <button class="btn btn-primary btn-small" id="incBtn" type="button">Add one</button>
+            <button class="btn btn-ghost btn-small" id="decBtn" type="button">-1</button>
+            <button class="btn btn-ghost btn-small" id="resetBtn" type="button">Reset</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h3 class="card-title">Show a study tip</h3>
+          <p class="small muted mb-0">Open or hide extra help.</p>
+        </div>
+        <button class="btn btn-ghost" id="toggleNotesBtn" type="button" aria-expanded="false">Show study tip</button>
+        <div id="notesPanel" class="hidden mt-2 demo-block">
+          <strong>Tip:</strong> Study in small sessions. Review a few flashcards after each lecture while the ideas are still fresh.
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p><strong>A+</strong> - A simple study workspace for students.</p>
+    <p class="muted small">Built for SDG 4: Quality Education.</p>
+    <p class="muted small">Made by Mahmoud Saied &middot; Under supervision of Dr. Bassant Madkour</p>
+  </div>
+</footer>
+<script src="/js/app.js"></script>
+</body>
+</html>

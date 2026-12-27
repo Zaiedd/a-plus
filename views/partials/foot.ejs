@@ -1,0 +1,19 @@
+﻿<%- include('partials/head') %>
+<%- include('partials/nav') %>
+<main class="container page-main">
+  <% if (flash) { %>
+    <div class="alert alert-<%= flash.type %>" role="status"><%= flash.message %></div>
+  <% } %>
+  <%- body %>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p><strong>A+</strong> - A simple study workspace for students.</p>
+    <p class="muted small">Built for SDG 4: Quality Education.</p>
+    <p class="muted small">Made by Mahmoud Saied &middot; Under supervision of Dr. Bassant Madkour</p>
+  </div>
+</footer>
+<script src="/js/app.js"></script>
+</body>
+</html>
+

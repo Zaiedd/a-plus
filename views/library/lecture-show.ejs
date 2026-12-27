@@ -1,0 +1,108 @@
+﻿<%- include('../partials/head') %>
+<%- include('../partials/nav') %>
+<main class="container page-main" data-subject="<%= lecture.subject_name %>">
+  <% if (flash) { %>
+    <div class="alert alert-<%= flash.type %>" role="status"><%= flash.message %></div>
+  <% } %>
+
+  <div class="section-header row">
+    <div>
+      <span class="eyebrow"><a href="/subjects/<%= lecture.subject_id %>" style="color:inherit; text-decoration:none;"><%= lecture.subject_name %></a></span>
+      <h1><%= lecture.title %></h1>
+      <p class="muted small">Created <%= lecture.created_at %></p>
+    </div>
+    <div class="row-actions">
+      <a class="btn btn-primary" href="/quiz?lecture=<%= lecture.id %>">Take quiz</a>
+      <a class="btn btn-ghost" href="/quiz?subject=<%= lecture.subject_id %>&mode=final">Final review</a>
+      <a class="btn btn-ghost" href="/lectures/<%= lecture.id %>/edit">Edit</a>
+      <form action="/lectures/<%= lecture.id %>/delete" method="POST" class="inline-form" onsubmit="return confirm('Delete this lecture?');">
+        <button type="submit" class="btn btn-danger">Delete</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="grid-2">
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">Summary</h2>
+        <p class="small muted mb-0">A quick summary of this lecture.</p>
+      </div>
+      <p class="mb-0"><%= lecture.summary || 'No summary yet.' %></p>
+      <hr class="soft">
+      <div class="row-actions">
+        <a class="btn btn-ghost btn-small" href="/lectures/<%= lecture.id %>/report">Download report</a>
+        <% if (lecture.file_name) { %>
+          <a class="btn btn-ghost btn-small" href="/lectures/<%= lecture.id %>/file">Download file (<%= lecture.file_name %>)</a>
+        <% } %>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">Lecture content</h2>
+        <p class="small muted mb-0">The text used to generate your study material.</p>
+      </div>
+      <% const isLongContent = (lecture.content || '').length > 600; %>
+      <div id="lectureContent" class="lecture-content <%= isLongContent ? 'collapsed' : '' %>"><%= lecture.content %></div>
+      <% if (isLongContent) { %>
+        <button type="button" class="btn btn-ghost btn-small mt-2" id="toggleContentBtn" aria-expanded="false">Read more</button>
+      <% } %>
+    </section>
+  </div>
+
+  <section class="section" style="padding-bottom:0;">
+    <div class="grid-2">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Flashcards</h2>
+          <p class="small muted mb-0"><%= flashcards.length %> card(s)</p>
+        </div>
+        <% if (flashcards.length === 0) { %>
+          <p class="muted small mb-0">No flashcards generated for this lecture.</p>
+        <% } else { %>
+          <ul class="list">
+            <% flashcards.forEach(function(f) { %>
+              <li class="list-item" style="display:block;">
+                <div class="small muted" style="margin-bottom:0.2rem;">Question</div>
+                <div style="font-weight:600; margin-bottom:0.6rem;"><%= f.front %></div>
+                <div class="small muted" style="margin-bottom:0.2rem;">Answer</div>
+                <div><%= f.back %></div>
+              </li>
+            <% }) %>
+          </ul>
+        <% } %>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">Quiz questions</h2>
+          <p class="small muted mb-0"><%= quizzes.length %> question(s). <a href="/quiz?lecture=<%= lecture.id %>">Take this quiz</a>.</p>
+        </div>
+        <% if (quizzes.length === 0) { %>
+          <p class="muted small mb-0">No quiz questions generated for this lecture.</p>
+        <% } else { %>
+          <ol style="padding-left:1.2rem; margin:0;">
+            <% quizzes.forEach(function(q) { %>
+              <li style="margin-bottom:0.9rem;">
+                <div style="font-weight:600; margin-bottom:0.25rem;"><%= q.question %></div>
+                <div class="small muted">A) <%= q.option_a %> · B) <%= q.option_b %> · C) <%= q.option_c %> · D) <%= q.option_d %></div>
+              </li>
+            <% }) %>
+          </ol>
+        <% } %>
+      </div>
+    </div>
+  </section>
+
+  <p class="mt-2"><a href="/subjects/<%= lecture.subject_id %>">← Back to subject</a></p>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p><strong>A+</strong> - A simple study workspace for students.</p>
+    <p class="muted small">Built for SDG 4: Quality Education.</p>
+    <p class="muted small">Made by Mahmoud Saied &middot; Under supervision of Dr. Bassant Madkour</p>
+  </div>
+</footer>
+<script src="/js/app.js"></script>
+</body>
+</html>

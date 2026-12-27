@@ -1,0 +1,99 @@
+﻿<%- include('../partials/head') %>
+<%- include('../partials/nav') %>
+<main class="container page-main" data-subject="<%= subject.name %>">
+  <% if (flash) { %>
+    <div class="alert alert-<%= flash.type %>" role="status"><%= flash.message %></div>
+  <% } %>
+
+  <div class="section-header row">
+    <div>
+      <span class="eyebrow">Subject</span>
+      <h1><%= subject.name %></h1>
+      <p class="muted"><%= subject.description || 'No description yet.' %></p>
+    </div>
+    <div class="row-actions">
+      <a class="btn btn-primary" href="/lectures/new?subject=<%= subject.id %>">+ Add lecture</a>
+      <a class="btn btn-ghost" href="/dashboard">Back to library</a>
+    </div>
+  </div>
+
+  <div class="grid-3" style="margin-bottom: 1.25rem;">
+    <div class="card stat"><div class="stat-value"><%= lectures.length %></div><div class="stat-label">Lectures</div></div>
+    <div class="card stat"><div class="stat-value"><%= quizCount %></div><div class="stat-label">Quiz questions</div></div>
+    <div class="card stat"><div class="stat-value"><%= flashCount %></div><div class="stat-label">Flashcards</div></div>
+  </div>
+
+  <div class="grid-2">
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">Study this subject</h2>
+        <p class="small muted mb-0">Practice questions or take a final review for the whole subject.</p>
+      </div>
+      <div class="row-actions">
+        <a class="btn btn-primary" href="/quiz?subject=<%= subject.id %>">Practice quiz</a>
+        <a class="btn btn-ghost" href="/quiz?subject=<%= subject.id %>&mode=final">Final review</a>
+      </div>
+      <% if (quizCount === 0) { %>
+        <p class="small muted mt-2 mb-0">Add a lecture first to generate quiz questions.</p>
+      <% } %>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">Add material</h2>
+        <p class="small muted mb-0">Upload a lecture file (PDF, PPTX, TXT, MD) or paste text. A+ will generate a summary, flashcards, and quiz.</p>
+      </div>
+      <a class="btn btn-primary btn-small" href="/lectures/new?subject=<%= subject.id %>">Add lecture / file</a>
+    </section>
+  </div>
+
+  <section class="section" style="padding-bottom:0;">
+    <div class="section-header row">
+      <div>
+        <h2>Lectures</h2>
+        <p class="muted small mb-0">Open a lecture to read the summary, flashcards, and quiz.</p>
+      </div>
+    </div>
+
+    <% if (lectures.length === 0) { %>
+      <div class="card empty-state">
+        <p><strong>No lectures in this subject yet.</strong></p>
+        <p class="small muted mt-1">Add your first lecture to start studying.</p>
+        <div class="mt-2"><a class="btn btn-primary btn-small" href="/lectures/new?subject=<%= subject.id %>">Add lecture</a></div>
+      </div>
+    <% } else { %>
+      <div class="card">
+        <ul class="list">
+          <% lectures.forEach(function(l) { %>
+            <li class="list-item">
+              <div>
+                <a class="item-title" href="/lectures/<%= l.id %>"><%= l.title %></a>
+                <div class="item-meta">
+                  <span><%= l.created_at %></span>
+                  <% if (l.file_name) { %><span class="badge">File: <%= l.file_name %></span><% } %>
+                </div>
+              </div>
+              <div class="row-actions">
+                <a class="btn btn-ghost btn-small" href="/lectures/<%= l.id %>">Open</a>
+                <a class="btn btn-ghost btn-small" href="/quiz?lecture=<%= l.id %>">Quiz</a>
+                <form action="/lectures/<%= l.id %>/delete" method="POST" class="inline-form" onsubmit="return confirm('Delete this lecture?');">
+                  <button type="submit" class="btn btn-danger btn-small">Delete</button>
+                </form>
+              </div>
+            </li>
+          <% }) %>
+        </ul>
+      </div>
+    <% } %>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p><strong>A+</strong> - A simple study workspace for students.</p>
+    <p class="muted small">Built for SDG 4: Quality Education.</p>
+    <p class="muted small">Made by Mahmoud Saied &middot; Under supervision of Dr. Bassant Madkour</p>
+  </div>
+</footer>
+<script src="/js/app.js"></script>
+</body>
+</html>

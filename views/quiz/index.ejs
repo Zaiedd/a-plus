@@ -1,0 +1,122 @@
+﻿<%- include('../partials/head') %>
+<%- include('../partials/nav') %>
+<main class="container page-main" data-subject="<%= selectedSubject ? selectedSubject.name : '' %>">
+  <div class="section-header">
+    <span class="eyebrow">Practice</span>
+    <h1><%= mode === 'final' ? 'Final review' : 'Quiz' %></h1>
+    <p class="muted">Choose a subject to practice all its questions, or pick one lecture for a focused quiz.</p>
+  </div>
+
+  <div class="card">
+    <form action="/quiz" method="GET" class="grid-2" style="align-items:end;">
+      <div class="form-group mb-0">
+        <label for="subject">Subject</label>
+        <select id="subject" name="subject">
+          <option value="">-- All subjects --</option>
+          <% subjects.forEach(function(s) { %>
+            <option value="<%= s.id %>" <%= selectedSubject && String(selectedSubject.id) === String(s.id) ? 'selected' : '' %>><%= s.name %> (<%= s.lecture_count %> lectures)</option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="form-group mb-0">
+        <label for="lecture">Lecture (optional)</label>
+        <select id="lecture" name="lecture">
+          <option value="">-- All lectures in subject --</option>
+          <% lectures.forEach(function(l) { %>
+            <option value="<%= l.id %>" <%= selectedLecture && String(selectedLecture.id) === String(l.id) ? 'selected' : '' %>>
+              <%= l.title %> (<%= l.question_count %> questions)
+            </option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="form-group mb-0">
+        <label for="mode">Mode</label>
+        <select id="mode" name="mode">
+          <option value="practice" <%= mode !== 'final' ? 'selected' : '' %>>Practice</option>
+          <option value="final" <%= mode === 'final' ? 'selected' : '' %>>Final review (random 20)</option>
+        </select>
+      </div>
+      <div class="row-actions">
+        <button type="submit" class="btn btn-primary">Load questions</button>
+        <a class="btn btn-ghost" href="/quiz">Reset</a>
+      </div>
+    </form>
+  </div>
+
+  <% if (result) { %>
+    <div class="alert <%= result.score === result.total ? 'alert-success' : 'alert-info' %> mt-2" role="status">
+      <strong>Score: <%= result.score %> / <%= result.total %></strong>
+      <% if (result.total > 0 && result.score === result.total) { %> — Perfect. Great work. <% } else { %> — Review the answers below. <% } %>
+    </div>
+  <% } %>
+
+  <% if ((selectedSubject || selectedLecture) && questions.length === 0) { %>
+    <div class="card mt-2">
+      <p class="muted mb-0">No quiz questions found for this selection yet. <a href="/lectures/new<%= selectedSubject ? ('?subject=' + selectedSubject.id) : '' %>">Add a lecture</a> to generate questions.</p>
+    </div>
+  <% } %>
+
+  <% if (questions.length > 0) { %>
+    <section class="section" style="padding-bottom:0;">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="card-title">
+            <% if (selectedLecture) { %><%= selectedLecture.title %><% } else if (selectedSubject) { %><%= selectedSubject.name %> — <%= mode === 'final' ? 'Final review' : 'Practice quiz' %><% } else { %>Quiz<% } %>
+          </h2>
+          <p class="small muted mb-0">
+            <% if (selectedSubject) { %>Subject: <%= selectedSubject.name %> · <% } %>
+            <%= questions.length %> question(s)
+          </p>
+        </div>
+
+        <form action="/quiz/submit" method="POST">
+          <input type="hidden" name="lecture_id" value="<%= selectedLecture ? selectedLecture.id : '' %>">
+          <input type="hidden" name="subject_id" value="<%= selectedSubject ? selectedSubject.id : '' %>">
+          <input type="hidden" name="mode" value="<%= mode %>">
+          <input type="hidden" name="question_ids" value="<%= questions.map(q => q.id).join(',') %>">
+          <% questions.forEach(function(q, idx) { 
+               const detail = result ? result.details.find(d => d.id === q.id) : null;
+          %>
+            <div class="quiz-question">
+              <p style="font-weight:600; margin-bottom:0.35rem;"><%= idx + 1 %>. <%= q.question %></p>
+              <% if (q.lecture_title && !selectedLecture) { %><p class="small muted" style="margin-bottom:0.5rem;">Lecture: <%= q.lecture_title %></p><% } %>
+              <div class="quiz-options">
+                <% [['A', q.option_a], ['B', q.option_b], ['C', q.option_c], ['D', q.option_d]].forEach(function(opt) { %>
+                  <label>
+                    <input type="radio" name="q_<%= q.id %>" value="<%= opt[0] %>" <%= detail && detail.chosen === opt[0] ? 'checked' : '' %> required>
+                    <span><strong><%= opt[0] %>.</strong> <%= opt[1] %></span>
+                  </label>
+                <% }) %>
+              </div>
+              <% if (detail) { %>
+                <p class="small mt-1 mb-0 <%= detail.ok ? 'result-correct' : 'result-wrong' %>">
+                  <%= detail.ok ? 'Correct.' : 'Incorrect.' %> Correct answer: <%= q.correct_option %>.
+                </p>
+              <% } %>
+            </div>
+          <% }) %>
+          <div class="mt-2 row-actions">
+            <button type="submit" class="btn btn-primary">Submit answers</button>
+            <a class="btn btn-ghost" href="/quiz?<%= selectedLecture ? ('lecture=' + selectedLecture.id) : (selectedSubject ? ('subject=' + selectedSubject.id + '&mode=' + mode) : '') %>">Reset</a>
+          </div>
+        </form>
+      </div>
+    </section>
+  <% } %>
+
+  <% if (!selectedSubject && !selectedLecture) { %>
+    <div class="card mt-2">
+      <p class="muted mb-0">Select a subject to start. You can also open a subject from <a href="/dashboard">your library</a> and click “Practice quiz” or “Final review”.</p>
+    </div>
+  <% } %>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p><strong>A+</strong> - A simple study workspace for students.</p>
+    <p class="muted small">Built for SDG 4: Quality Education.</p>
+    <p class="muted small">Made by Mahmoud Saied &middot; Under supervision of Dr. Bassant Madkour</p>
+  </div>
+</footer>
+<script src="/js/app.js"></script>
+</body>
+</html>

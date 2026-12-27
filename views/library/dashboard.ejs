@@ -1,0 +1,139 @@
+﻿<%- include('../partials/head') %>
+<%- include('../partials/nav') %>
+<main class="container page-main">
+  <% if (flash) { %>
+    <div class="alert alert-<%= flash.type %>" role="status"><%= flash.message %></div>
+  <% } %>
+
+  <div class="section-header row">
+    <div>
+      <span class="eyebrow">Your library</span>
+      <h1>My subjects</h1>
+      <p class="muted">Create a subject, open it, then add lecture files and study.</p>
+    </div>
+    <div>
+      <a class="btn btn-primary" href="/lectures/new">+ Add lecture</a>
+    </div>
+  </div>
+
+  <div class="grid-3" style="margin-bottom: 1.25rem;">
+    <div class="card stat"><div class="stat-value"><%= stats.subjects %></div><div class="stat-label">Subjects</div></div>
+    <div class="card stat"><div class="stat-value"><%= stats.lectures %></div><div class="stat-label">Lectures</div></div>
+    <div class="card stat"><div class="stat-value"><%= stats.quizzes %></div><div class="stat-label">Quiz questions</div></div>
+  </div>
+
+  <div class="grid-2">
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">Add a subject</h2>
+        <p class="small muted mb-0">Example: Operating Systems, Networks, Web Technologies.</p>
+      </div>
+
+      <form id="subjectForm" action="/subjects" method="POST" class="mb-0" novalidate>
+        <div class="form-group">
+          <label for="subjectName">Subject name</label>
+          <input type="text" id="subjectName" name="name" value="<%= values.subjectName || '' %>" placeholder="e.g. Introduction to Web Technologies" required>
+          <div class="error-msg" id="subjectNameError"><%= errors.subjectName || '' %></div>
+        </div>
+        <div class="form-group">
+          <label for="subjectDescription">Description (optional)</label>
+          <input type="text" id="subjectDescription" name="description" value="<%= values.subjectDescription || '' %>" placeholder="Short description">
+        </div>
+        <button type="submit" class="btn btn-primary btn-small">Create subject</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">Search lectures</h2>
+        <p class="small muted mb-0">Search by lecture title, content, or subject name.</p>
+      </div>
+      <form action="/dashboard" method="GET">
+        <div class="form-group">
+          <label for="q">Search</label>
+          <input type="text" id="q" name="q" value="<%= q %>" placeholder="Type to search...">
+        </div>
+        <div class="row-actions">
+          <button type="submit" class="btn btn-primary btn-small">Search</button>
+          <a class="btn btn-ghost btn-small" href="/dashboard">Clear</a>
+        </div>
+      </form>
+      <% if (q) { %>
+        <p class="small muted mt-2 mb-0">Showing results for "<%= q %>".</p>
+      <% } %>
+    </section>
+  </div>
+
+  <% if (q) { %>
+    <section class="section" style="padding-bottom:0;">
+      <div class="section-header">
+        <h2>Search results</h2>
+        <p class="muted small mb-0"><%= lectures.length %> lecture(s) found.</p>
+      </div>
+      <div class="card">
+        <% if (lectures.length === 0) { %>
+          <p class="muted mb-0">No lectures matched your search.</p>
+        <% } else { %>
+          <ul class="list">
+            <% lectures.forEach(function(l) { %>
+              <li class="list-item">
+                <div>
+                  <a class="item-title" href="/lectures/<%= l.id %>"><%= l.title %></a>
+                  <div class="item-meta"><span class="badge"><%= l.subject_name %></span> <span><%= l.created_at %></span></div>
+                </div>
+                <div class="row-actions">
+                  <a class="btn btn-ghost btn-small" href="/lectures/<%= l.id %>">Open</a>
+                </div>
+              </li>
+            <% }) %>
+          </ul>
+        <% } %>
+      </div>
+    </section>
+  <% } %>
+
+  <section class="section" style="padding-bottom:0;">
+    <div class="section-header">
+      <h2>Your subjects</h2>
+      <p class="muted small mb-0">Open a subject to see its lectures, quiz, and final review.</p>
+    </div>
+
+    <% if (subjects.length === 0) { %>
+      <div class="card empty-state">
+        <p><strong>No subjects yet.</strong></p>
+        <p class="small muted mt-1">Create your first subject above, then add a lecture.</p>
+      </div>
+    <% } else { %>
+      <div class="grid-3">
+        <% subjects.forEach(function(s) { %>
+          <div class="card feature-card" data-subject-name="<%= s.name %>">
+            <div class="card-header" style="margin-bottom:0.75rem;">
+              <h3 class="card-title" style="margin-bottom:0.25rem;"><%= s.name %></h3>
+              <p class="small muted mb-0"><%= s.description || 'No description' %></p>
+            </div>
+            <div class="item-meta" style="margin-bottom:1rem;">
+              <span class="badge"><%= s.lecture_count %> lecture(s)</span>
+              <span class="badge"><%= s.quiz_count %> quiz question(s)</span>
+            </div>
+            <div class="row-actions">
+              <a class="btn btn-primary btn-small" href="/subjects/<%= s.id %>">Open subject</a>
+              <form action="/subjects/<%= s.id %>/delete" method="POST" class="inline-form" onsubmit="return confirm('Delete this subject and all its lectures?');">
+                <button type="submit" class="btn btn-danger btn-small">Delete</button>
+              </form>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    <% } %>
+  </section>
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p><strong>A+</strong> - A simple study workspace for students.</p>
+    <p class="muted small">Built for SDG 4: Quality Education.</p>
+    <p class="muted small">Made by Mahmoud Saied &middot; Under supervision of Dr. Bassant Madkour</p>
+  </div>
+</footer>
+<script src="/js/app.js"></script>
+</body>
+</html>
