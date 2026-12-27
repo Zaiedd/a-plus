@@ -1,5 +1,7 @@
 ﻿# A+ (Phase 2) — a+2
 
+> In the standalone GitHub repository (`Zaiedd/a-plus`), these files are at the repository root, so skip `cd a+2` in the commands below.
+
 This folder contains the **Phase 2** version of A+: a free, self-hosted study workspace that turns lecture material into AI-generated summaries, flashcards, and quiz questions (Google Gemini with automatic local fallback).
 
 It is built to satisfy the Phase 2 course requirements (back end, database, auth, roles, CRUD, server-side validation, search, custom 404, test cases) while keeping the A+ product idea.
